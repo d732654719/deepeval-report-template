@@ -18,7 +18,6 @@ paths = render_report(evaluation_data, output_dir="report")
 deepeval-report --input examples/sample-evaluation.json --output report
 ```
 
-当前 Schema 版本为 `2.0.0`。示例数据是完全脱敏的虚构内容；生成的 HTML、JSON、根目录 `report-assets/` 与真实业务数据均在 `.gitignore` 中排除。
 
 更多信息：
 
