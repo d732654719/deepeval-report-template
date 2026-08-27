@@ -1,0 +1,66 @@
+{
+  "schema_version": "2.0.0",
+  "run": {
+    "status": "completed",
+    "started_at": "2026-01-01T09:00:00+00:00",
+    "finished_at": "2026-01-01T09:00:02+00:00",
+    "duration_ms": 2000,
+    "target_model": "example-target-model",
+    "judge_model": "example-judge-model",
+    "dataset_sources": ["sanitized-example.json"],
+    "tokens": {
+      "capture_status": "unavailable",
+      "target": null,
+      "judge": null,
+      "total": null,
+      "note": "示例不包含真实调用用量。"
+    }
+  },
+  "metric_catalog": [
+    {"id": "status_correctness", "label": "Status Correctness", "max_score": 1, "threshold": 1.0, "applies_to": ["single_turn", "multi_turn"], "evaluation_type": "deterministic"},
+    {"id": "task_completion", "label": "Task Completion", "max_score": 1, "threshold": 0.7, "applies_to": ["single_turn", "multi_turn"], "evaluation_type": "llm_judge"},
+    {"id": "workflow_efficiency", "label": "Workflow Efficiency", "max_score": 1, "threshold": 0.8, "applies_to": ["single_turn", "multi_turn"], "evaluation_type": "llm_judge"},
+    {"id": "tool_correctness", "label": "Tool Correctness", "max_score": 1, "threshold": 1.0, "applies_to": ["single_turn", "multi_turn"], "evaluation_type": "deterministic"},
+    {"id": "geval", "label": "G-Eval", "max_score": 1, "threshold": 0.8, "applies_to": ["single_turn", "multi_turn"], "evaluation_type": "llm_judge"},
+    {"id": "knowledge_retention", "label": "Knowledge Retention", "max_score": 1, "threshold": 0.8, "applies_to": ["multi_turn"], "evaluation_type": "llm_judge"}
+  ],
+  "summary": {
+    "case_counts": {"total": 1, "passed": 1, "failed": 0, "error": 0, "single_turn": 0, "multi_turn": 1},
+    "composite": {"earned_points": 6.0, "max_points": 6, "percentage": 100.0, "gap": 0.0, "method": "累计所有适用 Case 的原始得分；综合得分为六个维度累计得分之和"},
+    "metrics": [
+      {"id": "status_correctness", "label": "Status Correctness", "score": 1.0, "max_score": 1, "threshold": 1.0, "applicable_cases": 1, "passed_cases": 1, "failed_cases": 0, "available": true},
+      {"id": "task_completion", "label": "Task Completion", "score": 1.0, "max_score": 1, "threshold": 0.7, "applicable_cases": 1, "passed_cases": 1, "failed_cases": 0, "available": true},
+      {"id": "workflow_efficiency", "label": "Workflow Efficiency", "score": 1.0, "max_score": 1, "threshold": 0.8, "applicable_cases": 1, "passed_cases": 1, "failed_cases": 0, "available": true},
+      {"id": "tool_correctness", "label": "Tool Correctness", "score": 1.0, "max_score": 1, "threshold": 1.0, "applicable_cases": 1, "passed_cases": 1, "failed_cases": 0, "available": true},
+      {"id": "geval", "label": "G-Eval", "score": 1.0, "max_score": 1, "threshold": 0.8, "applicable_cases": 1, "passed_cases": 1, "failed_cases": 0, "available": true},
+      {"id": "knowledge_retention", "label": "Knowledge Retention", "score": 1.0, "max_score": 1, "threshold": 0.8, "applicable_cases": 1, "passed_cases": 1, "failed_cases": 0, "available": true}
+    ]
+  },
+  "cases": [
+    {
+      "id": "sanitized-context-follow-up",
+      "name": "脱敏的上下文续问示例",
+      "kind": "multi_turn",
+      "task": "验证 Agent 在后续追问中保留已确认的文档主题。",
+      "user_id": "example-user",
+      "status": "passed",
+      "passed": true,
+      "duration_ms": 2000,
+      "usage": {"source": "combined", "capture_status": "unavailable", "prompt_tokens": null, "completion_tokens": null, "total_tokens": null, "note": "脱敏示例。"},
+      "error": null,
+      "expectations": {"expected_status": "completed", "expected_tools": ["search_knowledge", "get_document"]},
+      "metrics": [
+        {"id": "status_correctness", "label": "Status Correctness", "score": 1.0, "max_score": 1, "threshold": 1.0, "passed": true, "evaluation_model": "deterministic-example", "reason": "状态与预期一致。", "error": null, "evidence_scope": "conversation", "turn_components": []},
+        {"id": "task_completion", "label": "Task Completion", "score": 1.0, "max_score": 1, "threshold": 0.7, "passed": true, "evaluation_model": "judge-example", "reason": "两个回合均完成请求。", "error": null, "evidence_scope": "conversation", "turn_components": []},
+        {"id": "workflow_efficiency", "label": "Workflow Efficiency", "score": 1.0, "max_score": 1, "threshold": 0.8, "passed": true, "evaluation_model": "judge-example", "reason": "仅调用完成任务所需的工具。", "error": null, "evidence_scope": "conversation", "turn_components": []},
+        {"id": "tool_correctness", "label": "Tool Correctness", "score": 1.0, "max_score": 1, "threshold": 1.0, "passed": true, "evaluation_model": "deterministic-example", "reason": "工具顺序符合预期。", "error": null, "evidence_scope": "conversation", "turn_components": []},
+        {"id": "geval", "label": "G-Eval", "score": 1.0, "max_score": 1, "threshold": 0.8, "passed": true, "evaluation_model": "judge-example", "reason": "回复与检索结果一致。", "error": null, "evidence_scope": "conversation", "turn_components": []},
+        {"id": "knowledge_retention", "label": "Knowledge Retention", "score": 1.0, "max_score": 1, "threshold": 0.8, "passed": true, "evaluation_model": "judge-example", "reason": "第二回合正确引用第一回合主题。", "error": null, "evidence_scope": "conversation", "turn_components": []}
+      ],
+      "turns": [
+        {"turn_index": 1, "user_input": "请查找示例主题的概览。", "agent_status": "completed", "raw_model_outputs": ["已找到示例主题概览。"], "agent_final_output": "已找到示例主题概览。", "model_turns": 1, "duration_ms": 1000, "usage": {"source": "target", "capture_status": "unavailable", "prompt_tokens": null, "completion_tokens": null, "total_tokens": null, "note": "脱敏示例。"}, "trace": [{"sequence": 1, "model_turn": 1, "tool_call_id": "example-call-1", "tool_name": "search_knowledge", "arguments_raw": "{\"query\":\"示例主题\"}", "arguments": {"query": "示例主题"}, "result_raw": "{\"ok\":true}", "result": {"ok": true}, "duration_ms": 1, "raw_capture_status": "reconstructed"}]},
+        {"turn_index": 2, "user_input": "继续说明刚才主题的关键点。", "agent_status": "completed", "raw_model_outputs": ["示例主题的关键点已说明。"], "agent_final_output": "示例主题的关键点已说明。", "model_turns": 1, "duration_ms": 1000, "usage": {"source": "target", "capture_status": "unavailable", "prompt_tokens": null, "completion_tokens": null, "total_tokens": null, "note": "脱敏示例。"}, "trace": [{"sequence": 1, "model_turn": 1, "tool_call_id": "example-call-2", "tool_name": "get_document", "arguments_raw": "{\"document_id\":\"example-document\"}", "arguments": {"document_id": "example-document"}, "result_raw": "{\"ok\":true}", "result": {"ok": true}, "duration_ms": 1, "raw_capture_status": "reconstructed"}]}
+      ]
+    }
+  ]
+}

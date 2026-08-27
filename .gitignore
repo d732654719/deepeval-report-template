@@ -1,0 +1,29 @@
+# Python build and test artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+build/
+dist/
+
+# Local environments and secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*api_key*
+*apikey*
+
+# Generated report output and local runtime assets
+/validation-report/
+/report/
+/report-assets/
+*.html
+*.json
+!src/deepeval_report_template/report_templates/*.html
+!src/deepeval_report_template/report_templates/*.json
+!examples/*.json
