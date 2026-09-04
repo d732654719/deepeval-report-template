@@ -392,10 +392,27 @@
         "model_turns": {"type": "integer", "minimum": 0},
         "duration_ms": {"type": "number", "minimum": 0},
         "usage": {"$ref": "#/$defs/usage"},
+        "events": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/runtime_event"}
+        },
+        "model_calls": {
+          "type": "array",
+          "items": {"type": "object"}
+        },
+        "error": {"type": ["object", "null"]},
         "trace": {
           "type": "array",
           "items": {"$ref": "#/$defs/trace_step"}
         }
+      }
+    },
+    "runtime_event": {
+      "type": "object",
+      "required": ["event"],
+      "properties": {
+        "event": {"type": "string", "minLength": 1},
+        "turn": {"type": "integer", "minimum": 1}
       }
     },
     "trace_step": {
@@ -426,7 +443,8 @@
         "raw_capture_status": {
           "type": "string",
           "enum": ["captured", "reconstructed", "unavailable"]
-        }
+        },
+        "turn": {"type": ["integer", "null"], "minimum": 1}
       }
     }
   }

@@ -30,3 +30,7 @@ def test_sanitized_example_renders(tmp_path):
     paths = render_report(json.loads(example_path.read_text(encoding="utf-8")), output_dir=tmp_path / "report")
     assert paths.json_path.exists()
     assert paths.html_path.exists()
+    html = paths.html_path.read_text(encoding="utf-8")
+    assert "模型调用明细" not in html
+    assert "运行事件 · ${events.length} 条" in html
+    assert "function renderRuntimeEvents(turn)" in html
